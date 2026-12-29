@@ -1,0 +1,319 @@
+.agenda-spotlight {
+  position: relative;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(circle at 10% 18%, rgba(255, 107, 0, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 90% 72%, rgba(19, 136, 8, 0.22) 0%, transparent 48%);
+  overflow-x: clip;
+}
+
+.agenda-spotlight__sticky-wrap {
+  position: relative;
+  min-height: 195vh;
+  padding-bottom: 90px;
+}
+
+.agenda-spotlight__sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.agenda-spotlight__portrait-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agenda-spotlight__portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  opacity: 0.96;
+}
+
+/* Softly blends edges into Politia's #f2f0e5 cream background */
+.agenda-spotlight__fade-bottom {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(242, 240, 229, 0.42) 0%,
+      transparent 16%,
+      transparent 72%,
+      rgba(242, 240, 229, 0.98) 98%,
+      var(--bg-cream) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(242, 240, 229, 0.45) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(242, 240, 229, 0.45) 100%
+    );
+}
+
+/* Floating Clickable Cards Layer */
+.agenda-spotlight__cards-layer {
+  position: relative;
+  z-index: 3;
+  margin-top: -72vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 0 36px;
+  pointer-events: none;
+}
+
+.agenda-spotlight__col {
+  display: flex;
+  flex-direction: column;
+  gap: 130px;
+}
+
+.agenda-spotlight__col--left {
+  align-items: flex-start;
+  padding-top: 120px;
+}
+
+.agenda-spotlight__col--right {
+  align-items: flex-end;
+  padding-top: 0;
+}
+
+.floating-stat-card {
+  pointer-events: auto;
+  width: min(300px, 100%);
+  text-align: left;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 76, 156, 0.12);
+  border-top: 4px solid var(--inc-saffron);
+  border-radius: 10px;
+  padding: 34px 30px;
+  box-shadow: 0 18px 46px rgba(10, 27, 54, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.floating-stat-card--green {
+  border-top-color: var(--inc-green);
+}
+
+.floating-stat-card--green .floating-stat-card__value {
+  color: var(--inc-green);
+}
+
+.floating-stat-card--blue {
+  border-top-color: var(--inc-blue);
+}
+
+.floating-stat-card--blue .floating-stat-card__value {
+  color: var(--inc-blue);
+}
+
+.floating-stat-card:hover {
+  background: #ffffff;
+  border-color: var(--inc-blue);
+  box-shadow: 0 24px 56px rgba(15, 76, 156, 0.16);
+}
+
+.floating-stat-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.floating-stat-card__value {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 4.4vw, 3.85rem);
+  line-height: 0.95;
+  color: var(--inc-saffron);
+}
+
+.floating-stat-card__arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--inc-blue-soft);
+  color: var(--inc-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.floating-stat-card:hover .floating-stat-card__arrow {
+  background: var(--inc-blue);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.floating-stat-card__label {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.floating-stat-card__hint {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--inc-blue);
+  opacity: 0.78;
+}
+
+/* White Pill Eyebrow above "Agenda For A Stronger Goa" matching video */
+.priorities-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border-cream);
+  box-shadow: 0 4px 16px rgba(10, 27, 54, 0.05);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+
+.priorities-pill__tricolor {
+  width: 16px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #ff6b00 0%,
+    #ff6b00 33%,
+    #ffffff 33%,
+    #ffffff 66%,
+    #138808 66%,
+    #138808 100%
+  );
+  box-shadow: 0 0 0 1px rgba(15, 76, 156, 0.25);
+}
+
+/* Interactive Modal */
+.agenda-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(9, 24, 52, 0.62);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.agenda-modal {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 36px;
+  border-top: 4px solid var(--inc-saffron);
+  box-shadow: 0 30px 70px rgba(9, 24, 52, 0.28);
+}
+
+.agenda-modal__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: var(--bg-stone);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agenda-modal__value {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--inc-saffron);
+  margin: 14px 0 8px;
+}
+
+.agenda-modal__title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.agenda-modal__detail {
+  font-size: 16px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.agenda-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .agenda-spotlight__sticky-wrap {
+    min-height: auto;
+    padding-bottom: 40px;
+  }
+  .agenda-spotlight__sticky-stage {
+    position: relative;
+    height: 520px;
+  }
+  .agenda-spotlight__cards-layer {
+    margin-top: -60px;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 20px;
+  }
+  .agenda-spotlight__col {
+    gap: 16px;
+    padding-top: 0;
+  }
+  .agenda-spotlight__col--left,
+  .agenda-spotlight__col--right {
+    align-items: stretch;
+  }
+  .floating-stat-card {
+    width: 100%;
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .agenda-spotlight__cards-layer {
+    grid-template-columns: 1fr;
+  }
+}

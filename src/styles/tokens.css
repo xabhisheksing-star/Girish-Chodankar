@@ -1,0 +1,46 @@
+:root {
+  /* Politia Editorial Surfaces */
+  --bg-cream: #f2f0e5;
+  --bg-cream-soft: #f5f1ec;
+  --bg-white: #ffffff;
+  --bg-stone: #f4f4f4;
+  --bg-light: #f9f9f9;
+  --bg-dark: #0a1b36;
+  --bg-charcoal: #121722;
+
+  /* Ink & Borders */
+  --ink-primary: #1d1d1d;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #666666;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.78);
+  --border-light: #e4e4e4;
+  --border-cream: #dfd9c8;
+
+  /* Indian National Congress (INC) Theme Palette */
+  --inc-blue: #0f4c9c;
+  --inc-blue-dark: #09336d;
+  --inc-blue-soft: rgba(15, 76, 156, 0.08);
+  --inc-saffron: #ff6b00;
+  --inc-saffron-deep: #e05600;
+  --inc-green: #138808;
+  --inc-green-soft: rgba(19, 136, 8, 0.1);
+  --inc-tricolor: linear-gradient(90deg, #ff6b00 0%, #ffffff 50%, #138808 100%);
+
+  /* Typography */
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout & Radii */
+  --container-max: 1280px;
+  --container-wide: 1400px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Shadows & Motion */
+  --shadow-card: 0 12px 36px rgba(10, 27, 54, 0.06);
+  --shadow-nav: 0 8px 32px rgba(10, 27, 54, 0.08);
+  --transition-base: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,304 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-cream);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: 400;
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* Editorial Eyebrow with Congress Tricolor Indicator */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--inc-blue);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 107, 0, 0.1) 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(19, 136, 8, 0.1) 100%
+  );
+  border: 1px solid rgba(15, 76, 156, 0.14);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 14px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #ff6b00 0%,
+    #ff6b00 33%,
+    #ffffff 33%,
+    #ffffff 66%,
+    #138808 66%,
+    #138808 100%
+  );
+  box-shadow: 0 0 0 1px rgba(15, 76, 156, 0.25);
+  flex-shrink: 0;
+}
+
+.eyebrow--light {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Politia Instrument Serif Display Headings */
+.display-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 6.8vw, 5.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.display-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.display-md {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+/* Politia Pill Buttons adapted with Hover Layer sweep & Congress Blue / Saffron */
+.btn-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  border: 1px solid transparent;
+  transition: transform var(--transition-base), background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.btn-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(105%);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+}
+
+.btn-pill:hover::after {
+  transform: translateY(0%);
+}
+
+.btn-pill--primary {
+  background-color: var(--inc-blue);
+  color: #ffffff;
+}
+
+.btn-pill--primary::after {
+  background-color: var(--inc-saffron);
+}
+
+.btn-pill--primary:hover {
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(255, 107, 0, 0.28);
+}
+
+.btn-pill--saffron {
+  background-color: var(--inc-saffron);
+  color: #ffffff;
+}
+
+.btn-pill--saffron::after {
+  background-color: var(--inc-blue);
+}
+
+.btn-pill--saffron:hover {
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(15, 76, 156, 0.28);
+}
+
+.btn-pill--white {
+  background-color: #ffffff;
+  color: var(--ink-primary);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-pill--white::after {
+  background-color: var(--bg-cream);
+}
+
+.btn-pill--white:hover {
+  color: var(--inc-blue-dark);
+}
+
+.btn-pill--outline {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border-color: var(--border-light);
+}
+
+.btn-pill--outline::after {
+  background-color: var(--inc-blue);
+}
+
+.btn-pill--outline:hover {
+  color: #ffffff;
+  border-color: var(--inc-blue);
+}
+
+.btn-pill svg {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-pill:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Tricolor Accent Stripe */
+.tricolor-bar {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #ff6b00 0%,
+    #ff6b00 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%,
+    #138808 100%
+  );
+}
+
+.tricolor-divider {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #ff6b00 0%,
+    #ff6b00 33.33%,
+    #f8fafc 33.33%,
+    #f8fafc 66.66%,
+    #138808 66.66%,
+    #138808 100%
+  );
+}
+
+.inc-tricolor-wash {
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(255, 107, 0, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 92% 88%, rgba(19, 136, 8, 0.20) 0%, transparent 50%);
+}
+
+/* Subtle Reveal Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: fadeUp 0.65s var(--transition-base) both;
+}
+
+/* Responsive Section Padding Helpers matching Politia */
+.section-pad {
+  padding: 96px 60px;
+}
+
+.section-pad-lg {
+  padding: 130px 60px;
+}
+
+@media (max-width: 1024px) {
+  .section-pad {
+    padding: 76px 36px;
+  }
+  .section-pad-lg {
+    padding: 100px 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-pad {
+    padding: 60px 20px;
+  }
+  .section-pad-lg {
+    padding: 76px 20px;
+  }
+}
