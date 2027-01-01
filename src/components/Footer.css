@@ -186,7 +186,19 @@
   justify-content: space-between;
   gap: 16px;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.site-footer__credit {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.02em;
+}
+
+.site-footer__credit strong {
+  color: var(--inc-saffron);
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .site-footer__legal {

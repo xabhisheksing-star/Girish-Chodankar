@@ -172,6 +172,9 @@ export const Footer: React.FC = () => {
           <p>
             © {new Date().getFullYear()} {t.footer.copyright}
           </p>
+          <p className="site-footer__credit">
+            {t.footer.designedBy} <strong>RAJCOSMOS</strong>
+          </p>
           <div className="site-footer__legal">
             <Link to="/privacy-policy">{t.footer.privacyPolicy}</Link>
             <Link to="/terms-and-conditions">{t.footer.terms}</Link>

@@ -153,6 +153,7 @@ export interface UiStrings {
     politicalJourney: string;
     publicProfile: string;
     copyright: string;
+    designedBy: string;
     privacyPolicy: string;
     terms: string;
   };
@@ -377,6 +378,7 @@ export const UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       politicalJourney: "Political Journey",
       publicProfile: "Public Profile",
       copyright: "Girish Chodankar · Goa Pradesh Congress Committee (INC).",
+      designedBy: "Designed by",
       privacyPolicy: "Privacy Policy",
       terms: "Terms & Conditions",
     },
@@ -616,6 +618,7 @@ export const UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       politicalJourney: "राजनीतिक यात्रा",
       publicProfile: "सार्वजनिक प्रोफ़ाइल",
       copyright: "गिरीश चोडणकर · गोवा प्रदेश कांग्रेस कमेटी (भारतीय राष्ट्रीय कांग्रेस)।",
+      designedBy: "डिज़ाइन:",
       privacyPolicy: "गोपनीयता नीति",
       terms: "नियम एवं शर्तें",
     },
@@ -854,6 +857,7 @@ export const UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       politicalJourney: "राजकीय प्रवास",
       publicProfile: "सार्वजनिक माहिती",
       copyright: "गिरीश चोडणकर · गोवा प्रदेश काँग्रेस कमिटी (भारतीय राष्ट्रीय काँग्रेस).",
+      designedBy: "डिझाइन:",
       privacyPolicy: "गोपनीयता धोरण",
       terms: "अटी व शर्ती",
     },
@@ -1093,6 +1097,7 @@ export const UI_TRANSLATIONS: Record<LangCode, UiStrings> = {
       politicalJourney: "राजकी प्रवास",
       publicProfile: "सार्वजनिक प्रोफायल",
       copyright: "गिरीश चोडणकार · गोंय प्रदेश काँग्रेस समिती (भारतीय राष्ट्रीय काँग्रेस).",
+      designedBy: "डिझायन:",
       privacyPolicy: "गोपनीयता धोरण",
       terms: "नेम आनी अटी",
     },
