@@ -1,4 +1,5 @@
 import React from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface EmblemProps {
   size?: number;
@@ -14,10 +15,11 @@ export const CongressEmblem: React.FC<EmblemProps> = ({
   size = 36,
   className = "",
 }) => {
+  const { t } = useLanguage();
   return (
     <img
       src="/images/congress-logo.png"
-      alt="Indian National Congress Logo"
+      alt={t.nav.logoAlt}
       width={size}
       height={size}
       className={className}

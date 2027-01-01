@@ -28,8 +28,8 @@
   --inc-tricolor: linear-gradient(90deg, #ff6b00 0%, #ffffff 50%, #138808 100%);
 
   /* Typography */
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", "Noto Serif Devanagari", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Layout & Radii */
   --container-max: 1280px;

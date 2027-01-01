@@ -11,12 +11,8 @@ import {
   Users,
   X,
 } from "lucide-react";
-import {
-  FLOATING_AGENDA_CARDS,
-  PRIORITIES,
-  type FloatingStatCard,
-  type PriorityItem,
-} from "../data/campaignData";
+import type { FloatingStatCard, PriorityItem } from "../data/campaignData";
+import { useLanguage } from "../i18n/LanguageContext";
 import { CounterPro, RevealBlock } from "./MotionPrimitives";
 import "./AgendaSpotlightSection.css";
 
@@ -38,10 +34,15 @@ const PriorityIcon: React.FC<{ name: PriorityItem["iconName"] }> = ({ name }) =>
 };
 
 export const AgendaSpotlightSection: React.FC = () => {
-  const [selectedCard, setSelectedCard] = useState<FloatingStatCard | null>(null);
+  const { t, data } = useLanguage();
+  const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
 
-  const leftCards = FLOATING_AGENDA_CARDS.filter((c) => c.side === "left");
-  const rightCards = FLOATING_AGENDA_CARDS.filter((c) => c.side === "right");
+  const selectedCard = selectedCardId
+    ? data.floatingCards.find((c) => c.id === selectedCardId) ?? null
+    : null;
+
+  const leftCards = data.floatingCards.filter((c) => c.side === "left");
+  const rightCards = data.floatingCards.filter((c) => c.side === "right");
 
   const renderFloatingCard = (card: FloatingStatCard, index: number) => {
     const toneClass =
@@ -50,49 +51,49 @@ export const AgendaSpotlightSection: React.FC = () => {
         : index % 3 === 1
           ? "floating-stat-card--green"
           : "floating-stat-card--blue";
+
     return (
-    <motion.button
-      key={card.id}
-      type="button"
-      className={`floating-stat-card floating-stat-card--${card.side} ${toneClass}`}
-      onClick={() => setSelectedCard(card)}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -6, scale: 1.02 }}
-      whileTap={{ scale: 0.99 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{
-        type: "spring",
-        stiffness: 160,
-        damping: 22,
-        delay: index * 0.08,
-      }}
-      aria-label={`${card.value}${card.suffix || ""} ${card.label} — click for details`}
-    >
-      <div className="floating-stat-card__top">
-        <span className="floating-stat-card__value">
-          <CounterPro
-            from={card.value > 1000 ? Math.floor(card.value * 0.5) : 0}
-            to={card.value}
-            duration={1.5}
-            suffix={card.suffix || ""}
-            useCommas={card.useCommas !== false}
-          />
-        </span>
-        <span className="floating-stat-card__arrow" aria-hidden="true">
-          <ArrowUpRight size={17} />
-        </span>
-      </div>
-      <div className="floating-stat-card__label">{card.label}</div>
-      <div className="floating-stat-card__hint">Explore INC Goa</div>
-    </motion.button>
-  );
+      <motion.button
+        key={card.id}
+        type="button"
+        className={`floating-stat-card floating-stat-card--${card.side} ${toneClass}`}
+        onClick={() => setSelectedCardId(card.id)}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -6, scale: 1.02 }}
+        whileTap={{ scale: 0.99 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{
+          type: "spring",
+          stiffness: 160,
+          damping: 22,
+          delay: index * 0.08,
+        }}
+        aria-label={`${card.value}${card.suffix || ""} ${card.label}`}
+      >
+        <div className="floating-stat-card__top">
+          <span className="floating-stat-card__value">
+            <CounterPro
+              from={card.value > 1000 ? Math.floor(card.value * 0.5) : 0}
+              to={card.value}
+              duration={1.5}
+              suffix={card.suffix || ""}
+              useCommas={card.useCommas !== false}
+            />
+          </span>
+          <span className="floating-stat-card__arrow" aria-hidden="true">
+            <ArrowUpRight size={17} />
+          </span>
+        </div>
+        <div className="floating-stat-card__label">{card.label}</div>
+        <div className="floating-stat-card__hint">{t.agendaSpotlight.exploreHint}</div>
+      </motion.button>
+    );
   };
 
   return (
     <>
-      {/* STICKY PORTRAIT + FLOATING CLICKABLE CARDS (Matching Reference Video) */}
-      <section className="agenda-spotlight" aria-label="Goa Movement Impact">
+      <section className="agenda-spotlight" aria-label={t.agendaSpotlight.prioritiesTitle}>
         <div className="agenda-spotlight__sticky-wrap">
           <div className="agenda-spotlight__sticky-stage">
             <motion.div
@@ -104,14 +105,13 @@ export const AgendaSpotlightSection: React.FC = () => {
             >
               <img
                 src="/images/girish-agenda-center.jpg"
-                alt="Girish Chodankar — President, Goa Pradesh Congress Committee"
+                alt={data.leaderName}
                 className="agenda-spotlight__portrait-img"
               />
               <div className="agenda-spotlight__fade-bottom" aria-hidden="true" />
             </motion.div>
           </div>
 
-          {/* Floating Clickable Cards Layer scrolling over the sticky centered portrait */}
           <div className="container agenda-spotlight__cards-layer">
             <div className="agenda-spotlight__col agenda-spotlight__col--left">
               {leftCards.map((c, idx) => renderFloatingCard(c, idx))}
@@ -123,23 +123,19 @@ export const AgendaSpotlightSection: React.FC = () => {
         </div>
       </section>
 
-      {/* OUR PRIORITIES / AGENDA FOR A STRONGER GOA (Directly below sticky stage as in video) */}
       <section id="priorities" className="priorities-section inc-tricolor-wash section-pad">
         <div className="container">
           <RevealBlock className="section-head section-head--center">
             <span className="priorities-pill">
               <span className="priorities-pill__tricolor" />
-              <span>Indian National Congress · Our Priorities</span>
+              <span>{t.agendaSpotlight.prioritiesPill}</span>
             </span>
-            <h2 className="display-lg">Agenda For A Stronger Goa</h2>
-            <p className="section-head__sub">
-              Six core commitments shaped by thousands of conversations with families,
-              youth, and workers across North and South Goa.
-            </p>
+            <h2 className="display-lg">{t.agendaSpotlight.prioritiesTitle}</h2>
+            <p className="section-head__sub">{t.agendaSpotlight.prioritiesSub}</p>
           </RevealBlock>
 
           <div className="priorities-grid">
-            {PRIORITIES.map((item, idx) => (
+            {data.priorities.map((item, idx) => (
               <motion.article
                 key={item.id}
                 className="priority-card"
@@ -164,7 +160,6 @@ export const AgendaSpotlightSection: React.FC = () => {
         </div>
       </section>
 
-      {/* INTERACTIVE MODAL WHEN ANY FLOATING CARD IS CLICKED */}
       <AnimatePresence>
         {selectedCard && (
           <motion.div
@@ -172,7 +167,7 @@ export const AgendaSpotlightSection: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedCard(null)}
+            onClick={() => setSelectedCardId(null)}
           >
             <motion.div
               className="agenda-modal"
@@ -188,12 +183,12 @@ export const AgendaSpotlightSection: React.FC = () => {
               <button
                 type="button"
                 className="agenda-modal__close"
-                onClick={() => setSelectedCard(null)}
-                aria-label="Close modal"
+                onClick={() => setSelectedCardId(null)}
+                aria-label={t.agendaSpotlight.close}
               >
                 <X size={18} />
               </button>
-              <span className="eyebrow">Goa Pradesh Congress Committee</span>
+              <span className="eyebrow">{t.agendaSpotlight.modalEyebrow}</span>
               <div className="agenda-modal__value">
                 {selectedCard.useCommas === false
                   ? selectedCard.value
@@ -208,17 +203,17 @@ export const AgendaSpotlightSection: React.FC = () => {
                 <Link
                   to={selectedCard.to}
                   className="btn-pill btn-pill--primary"
-                  onClick={() => setSelectedCard(null)}
+                  onClick={() => setSelectedCardId(null)}
                 >
-                  <span>Explore Section</span>
+                  <span>{t.agendaSpotlight.exploreSection}</span>
                   <ArrowUpRight size={16} />
                 </Link>
                 <button
                   type="button"
                   className="btn-pill btn-pill--outline"
-                  onClick={() => setSelectedCard(null)}
+                  onClick={() => setSelectedCardId(null)}
                 >
-                  Close
+                  {t.agendaSpotlight.close}
                 </button>
               </div>
             </motion.div>

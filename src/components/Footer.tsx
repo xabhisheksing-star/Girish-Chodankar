@@ -1,11 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { CongressEmblem } from "./CongressEmblem";
-import { LEADER_PROFILE, SOCIAL_LINKS } from "../data/campaignData";
+import {
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  WikipediaLogoIcon,
+  XLogoIcon,
+} from "./SocialIcons";
+import { SOCIAL_LINKS } from "../data/campaignData";
+import { useLanguage } from "../i18n/LanguageContext";
 import "./Footer.css";
 
 export const Footer: React.FC = () => {
+  const { t, data } = useLanguage();
+
   return (
     <footer className="site-footer">
       <div
@@ -17,113 +25,118 @@ export const Footer: React.FC = () => {
       <div className="tricolor-bar" style={{ position: "relative", zIndex: 2 }} />
       <div className="site-footer__container">
         <div className="site-footer__top">
-          {/* Left Identity Column */}
           <div className="site-footer__brand-col">
             <Link to="/" className="site-footer__brand">
               <CongressEmblem size={38} variant="light" />
-              <span>{LEADER_PROFILE.name}</span>
+              <span>{data.leaderName}</span>
             </Link>
-            <p className="site-footer__bio">
-              President, Goa Pradesh Congress Committee (INC) &amp; Permanent Invitee to
-              the Congress Working Committee. Dedicated to Goan youth, land protection,
-              and transparent grassroots governance across all 40 constituencies.
-            </p>
+            <p className="site-footer__bio">{t.footer.bio}</p>
 
-            <div className="site-footer__socials" aria-label="Official Social Profiles">
+            <div
+              className="site-footer__socials"
+              aria-label={t.social.officialProfilesLabel}
+            >
               <a
                 href={SOCIAL_LINKS.x}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-pill"
+                className="social-icon-btn"
+                aria-label={t.social.xHandle}
+                title={t.social.xHandle}
               >
-                X / @girishgoaINC <ArrowUpRight size={14} />
+                <XLogoIcon size={17} />
               </a>
               <a
                 href={SOCIAL_LINKS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-pill"
+                className="social-icon-btn"
+                aria-label={t.social.facebook}
+                title={t.social.facebook}
               >
-                Facebook <ArrowUpRight size={14} />
+                <FacebookLogoIcon size={19} />
               </a>
               <a
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-pill"
+                className="social-icon-btn"
+                aria-label={t.social.instagram}
+                title={t.social.instagram}
               >
-                Instagram <ArrowUpRight size={14} />
+                <InstagramLogoIcon size={18} />
               </a>
               <a
                 href={SOCIAL_LINKS.wikipedia}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-pill"
+                className="social-icon-btn"
+                aria-label={t.social.wikipedia}
+                title={t.social.wikipedia}
               >
-                Wikipedia <ExternalLink size={13} />
+                <WikipediaLogoIcon size={19} />
               </a>
             </div>
           </div>
 
-          {/* Right 3 Columns matching Politia */}
           <div className="site-footer__links-grid">
             <div className="site-footer__col">
-              <h4 className="site-footer__col-title">Leadership</h4>
+              <h4 className="site-footer__col-title">{t.footer.leadershipCol}</h4>
               <ul className="site-footer__list">
                 <li>
-                  <Link to="/">Home</Link>
+                  <Link to="/">{t.nav.home}</Link>
                 </li>
                 <li>
-                  <Link to="/about">About Us</Link>
+                  <Link to="/about">{t.nav.about}</Link>
                 </li>
                 <li>
-                  <Link to="/team">Our Team</Link>
+                  <Link to="/team">{t.footer.ourTeam}</Link>
                 </li>
                 <li>
-                  <Link to="/testimonials">Community Stories</Link>
+                  <Link to="/testimonials">{t.footer.communityStories}</Link>
                 </li>
                 <li>
-                  <Link to="/contact">Contact</Link>
+                  <Link to="/contact">{t.nav.contact}</Link>
                 </li>
               </ul>
             </div>
 
             <div className="site-footer__col">
-              <h4 className="site-footer__col-title">Navigate</h4>
+              <h4 className="site-footer__col-title">{t.footer.navigateCol}</h4>
               <ul className="site-footer__list">
                 <li>
-                  <Link to="/events">Events</Link>
+                  <Link to="/events">{t.nav.events}</Link>
                 </li>
                 <li>
                   <Link to="/events/goa-youth-jobs-town-hall-panaji">
-                    Featured Town Hall
+                    {t.footer.featuredTownHall}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/news">News &amp; Updates</Link>
+                  <Link to="/news">{t.nav.news}</Link>
                 </li>
                 <li>
                   <Link to="/news/girish-chodankar-gpcc-president-goa-congress-revival">
-                    Featured Story
+                    {t.footer.featuredStory}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/donations">Support Movement</Link>
+                  <Link to="/donations">{t.footer.supportMovement}</Link>
                 </li>
               </ul>
             </div>
 
             <div className="site-footer__col">
-              <h4 className="site-footer__col-title">Resources</h4>
+              <h4 className="site-footer__col-title">{t.footer.resourcesCol}</h4>
               <ul className="site-footer__list">
                 <li>
-                  <Link to="/faq">FAQ</Link>
+                  <Link to="/faq">{t.footer.faq}</Link>
                 </li>
                 <li>
-                  <Link to="/news">Press Releases</Link>
+                  <Link to="/news">{t.footer.pressReleases}</Link>
                 </li>
                 <li>
-                  <Link to="/about#timeline">Political Journey</Link>
+                  <Link to="/about#timeline">{t.footer.politicalJourney}</Link>
                 </li>
                 <li>
                   <a
@@ -131,7 +144,7 @@ export const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Public Profile
+                    {t.footer.publicProfile}
                   </a>
                 </li>
               </ul>
@@ -139,32 +152,29 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Politia-style editorial portrait + oversized serif watermark band */}
         <div className="site-footer__showcase">
           <div className="site-footer__wordmark">
-            <span className="site-footer__eyebrow">Indian National Congress · Goa</span>
-            <p className="site-footer__giant-name">Girish Chodankar</p>
-            <p className="site-footer__office">{LEADER_PROFILE.officeAddress}</p>
+            <span className="site-footer__eyebrow">{t.nav.partyTag}</span>
+            <p className="site-footer__giant-name">{data.leaderName}</p>
+            <p className="site-footer__office">{data.officeAddress}</p>
           </div>
           <div className="site-footer__portrait-wrap">
             <img
               src="/images/girish-portrait.png"
-              alt="Girish Chodankar at Congress Headquarters"
+              alt={data.leaderName}
               className="site-footer__portrait"
               loading="lazy"
             />
           </div>
         </div>
 
-        {/* Bottom Copyright Strip */}
         <div className="site-footer__bottom">
           <p>
-            © {new Date().getFullYear()} Girish Chodankar · Goa Pradesh Congress
-            Committee (INC).
+            © {new Date().getFullYear()} {t.footer.copyright}
           </p>
           <div className="site-footer__legal">
-            <Link to="/privacy-policy">Privacy Policy</Link>
-            <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+            <Link to="/privacy-policy">{t.footer.privacyPolicy}</Link>
+            <Link to="/terms-and-conditions">{t.footer.terms}</Link>
           </div>
         </div>
       </div>

@@ -13,10 +13,10 @@
 
 .site-header__pill {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: auto;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1140px;
   background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -27,16 +27,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .site-header__tricolor {
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 34px;
+  right: 34px;
   height: 3px;
+  border-radius: 999px;
   background: linear-gradient(
     90deg,
     #ff6b00 0%,
@@ -87,7 +88,7 @@
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 }
 
 .site-nav__link {
@@ -96,6 +97,7 @@
   gap: 6px;
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--ink-secondary);
   padding: 6px 2px;
   transition: color 0.2s ease;
@@ -180,9 +182,10 @@
   color: var(--inc-blue);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .site-nav,
-  .site-header__cta {
+  .site-header__cta,
+  .lang-switcher {
     display: none;
   }
   .site-header__burger {

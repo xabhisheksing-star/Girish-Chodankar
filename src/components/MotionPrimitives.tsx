@@ -7,6 +7,7 @@ import {
   useTransform,
 } from "framer-motion";
 import Lenis from "lenis";
+import { useLanguage } from "../i18n/LanguageContext";
 
 /**
  * Smooth inertia scrolling matching Politia's SmoothScroll_Prod Lenis setup.
@@ -127,12 +128,13 @@ export const AnimatedProgress: React.FC<AnimatedProgressProps> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
+  const { t } = useLanguage();
 
   return (
     <div
       ref={ref}
       className="progress-track"
-      aria-label="Movement outreach progress"
+      aria-label={t.support.progressAria}
     >
       <motion.div
         className="progress-fill"

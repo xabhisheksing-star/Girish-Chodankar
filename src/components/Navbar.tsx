@@ -2,21 +2,24 @@ import React, { useState, useEffect } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { CongressEmblem } from "./CongressEmblem";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useLanguage } from "../i18n/LanguageContext";
 import "./Navbar.css";
-
-const NAV_ITEMS = [
-  { label: "Home", to: "/" },
-  { label: "About Us", to: "/about" },
-  { label: "Agenda", to: "/agenda" },
-  { label: "Events", to: "/events" },
-  { label: "News", to: "/news" },
-  { label: "Contact", to: "/contact" },
-];
 
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const { t, data } = useLanguage();
+
+  const navItems = [
+    { label: t.nav.home, to: "/" },
+    { label: t.nav.about, to: "/about" },
+    { label: t.nav.agenda, to: "/agenda" },
+    { label: t.nav.events, to: "/events" },
+    { label: t.nav.news, to: "/news" },
+    { label: t.nav.contact, to: "/contact" },
+  ];
 
   useEffect(() => {
     setMobileOpen(false);
@@ -32,17 +35,17 @@ export const Navbar: React.FC = () => {
     <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
       <div className="site-header__pill">
         <div className="site-header__tricolor" aria-hidden="true" />
-        <Link to="/" className="site-brand" aria-label="Girish Chodankar Home">
+        <Link to="/" className="site-brand" aria-label={data.leaderName}>
           <CongressEmblem size={36} variant="tricolor" />
           <div className="site-brand__text">
-            <span className="site-brand__name">Girish Chodankar</span>
-            <span className="site-brand__party">Indian National Congress · Goa</span>
+            <span className="site-brand__name">{data.leaderName}</span>
+            <span className="site-brand__party">{t.nav.partyTag}</span>
           </div>
         </Link>
 
-        <nav className="site-nav" aria-label="Primary Navigation">
+        <nav className="site-nav" aria-label={t.nav.primaryNavLabel}>
           <ul className="site-nav__list">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <li key={item.to} className="site-nav__item">
                 <NavLink
                   to={item.to}
@@ -60,15 +63,17 @@ export const Navbar: React.FC = () => {
         </nav>
 
         <div className="site-header__actions">
+          <LanguageSwitcher variant="pill" />
+
           <Link to="/donations" className="btn-pill btn-pill--saffron site-header__cta">
-            <span>Support INC</span>
+            <span>{t.nav.supportCta}</span>
             <ArrowUpRight size={15} />
           </Link>
 
           <button
             type="button"
             className="site-header__burger"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
@@ -79,8 +84,9 @@ export const Navbar: React.FC = () => {
 
       {mobileOpen && (
         <div className="mobile-drawer">
+          <LanguageSwitcher variant="mobile" />
           <ul className="mobile-drawer__list">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
@@ -100,7 +106,7 @@ export const Navbar: React.FC = () => {
               className="btn-pill btn-pill--saffron"
               style={{ width: "100%" }}
             >
-              Support Movement
+              {t.nav.supportMobileCta}
               <ArrowUpRight size={16} />
             </Link>
           </div>
