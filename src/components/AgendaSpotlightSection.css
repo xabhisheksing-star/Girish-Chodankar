@@ -313,7 +313,37 @@
 }
 
 @media (max-width: 600px) {
+  .agenda-spotlight__sticky-stage {
+    height: auto;
+    aspect-ratio: 16 / 11;
+    min-height: 270px;
+  }
+  .agenda-spotlight__portrait-img {
+    object-position: center 12%;
+  }
   .agenda-spotlight__cards-layer {
+    margin-top: -24px;
     grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 0 16px;
+  }
+  .floating-stat-card {
+    padding: 22px 20px;
+    gap: 8px;
+  }
+  .floating-stat-card__label {
+    font-size: 17px;
+  }
+  .agenda-modal {
+    padding: 26px 20px;
+  }
+  .agenda-modal__value {
+    font-size: 42px;
+  }
+  .agenda-modal__title {
+    font-size: 25px;
+  }
+  .agenda-modal__actions .btn-pill {
+    flex: 1 1 140px;
   }
 }

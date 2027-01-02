@@ -476,7 +476,7 @@
 
 @media (max-width: 640px) {
   .sub-hero {
-    padding: 108px 20px 44px;
+    padding: 104px 16px 40px;
   }
   .stands-grid,
   .timeline-row,
@@ -484,7 +484,17 @@
     grid-template-columns: 1fr;
     gap: 12px;
   }
+  .stands-card,
+  .team-card,
   .rsvp-box {
-    padding: 24px 20px;
+    padding: 22px 18px;
+  }
+  .bio-fact {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tier-btn {
+    flex: 1 1 auto;
+    text-align: center;
   }
 }

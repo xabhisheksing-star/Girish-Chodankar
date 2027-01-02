@@ -522,10 +522,7 @@ export const HomePage: React.FC = () => {
 
             <RevealBlock delay={0.12}>
               <div className="support-card">
-                <div
-                  className="tricolor-bar"
-                  style={{ margin: "-40px -40px 26px", width: "calc(100% + 80px)" }}
-                />
+                <div className="tricolor-bar support-card__tricolor" />
                 <div className="support-card__header">
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <CongressEmblem size={34} variant="tricolor" />

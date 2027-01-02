@@ -10,6 +10,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -105,23 +106,26 @@ p {
 /* Politia Instrument Serif Display Headings */
 .display-xl {
   font-family: var(--font-serif);
-  font-size: clamp(3.2rem, 6.8vw, 5.75rem);
-  line-height: 0.96;
+  font-size: clamp(2.25rem, 6.8vw, 5.75rem);
+  line-height: 0.98;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
 
 .display-lg {
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4.6vw, 4rem);
-  line-height: 1.02;
+  font-size: clamp(1.9rem, 4.6vw, 4rem);
+  line-height: 1.05;
   letter-spacing: -0.015em;
+  overflow-wrap: break-word;
 }
 
 .display-md {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
-  line-height: 1.08;
+  font-size: clamp(1.55rem, 3.2vw, 2.85rem);
+  line-height: 1.12;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 
 /* Politia Pill Buttons adapted with Hover Layer sweep & Congress Blue / Saffron */
@@ -296,9 +300,18 @@ p {
 
 @media (max-width: 640px) {
   .section-pad {
-    padding: 60px 20px;
+    padding: 52px 16px;
   }
   .section-pad-lg {
-    padding: 76px 20px;
+    padding: 64px 16px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    padding: 5px 11px;
+    max-width: 100%;
+  }
+  .btn-pill {
+    padding: 13px 22px;
+    font-size: 14.5px;
   }
 }
