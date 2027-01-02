@@ -130,3 +130,16 @@
   border-color: var(--inc-blue);
   color: #ffffff;
 }
+
+@media (max-width: 640px) {
+  .lang-switcher__trigger {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .lang-switcher__menu {
+    right: -12px;
+    min-width: 175px;
+  }
+}

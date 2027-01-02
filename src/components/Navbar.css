@@ -184,8 +184,7 @@
 
 @media (max-width: 1020px) {
   .site-nav,
-  .site-header__cta,
-  .lang-switcher {
+  .site-header__cta {
     display: none;
   }
   .site-header__burger {
@@ -193,15 +192,63 @@
   }
   .mobile-drawer {
     display: block;
+    border-top: 3px solid transparent;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(90deg, #ff6b00 0%, #ff6b00 33.33%, #ffffff 33.33%, #ffffff 66.66%, #138808 66.66%, #138808 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
   }
 }
 
 @media (max-width: 640px) {
   .site-header {
-    top: 12px;
-    padding: 0 14px;
+    top: 10px;
+    padding: 0 10px;
+  }
+  .site-header__pill {
+    padding: 8px 8px 8px 12px;
+    gap: 8px;
+  }
+  .site-header__tricolor {
+    left: 22px;
+    right: 22px;
+    height: 3px;
+  }
+  .site-brand {
+    gap: 8px;
+    min-width: 0;
   }
   .site-brand__name {
-    font-size: 20px;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  .site-brand__party {
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 170px;
+  }
+  .site-header__actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .site-header__burger {
+    width: 36px;
+    height: 36px;
+    background: var(--inc-saffron);
+    border-color: var(--inc-saffron);
+    color: #ffffff;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-brand__name {
+    font-size: 16.5px;
+  }
+  .site-brand__party {
+    max-width: 135px;
   }
 }
