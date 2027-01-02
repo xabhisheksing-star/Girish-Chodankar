@@ -1252,24 +1252,52 @@
 
 @media (max-width: 640px) {
   .hero {
-    padding: 96px 16px 42px;
-    min-height: 530px;
+    padding: 270px 16px 36px;
+    min-height: 660px;
+    align-items: flex-end;
   }
   .hero__backdrop {
-    background-position: 72% top;
+    background-position: 69% 0%;
   }
-  .hero__title {
-    font-size: clamp(2rem, 8.2vw, 2.75rem);
+  .hero__scrim {
+    background: linear-gradient(
+      to top,
+      rgba(9, 24, 52, 0.96) 0%,
+      rgba(9, 24, 52, 0.88) 38%,
+      rgba(9, 24, 52, 0.34) 55%,
+      rgba(9, 24, 52, 0.02) 72%,
+      transparent 100%
+    );
   }
-  .hero__badge {
-    font-size: 10.5px;
-    padding: 6px 12px;
-  }
-  .hero__actions {
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     width: 100%;
   }
+  .hero__title {
+    order: 1;
+    font-size: clamp(2.05rem, 8.2vw, 2.65rem);
+    margin-bottom: 10px;
+  }
+  .hero__subtitle {
+    order: 2;
+    font-size: 0.94rem;
+    margin-bottom: 18px;
+  }
+  .hero__actions {
+    order: 3;
+    width: 100%;
+    margin-bottom: 14px;
+  }
   .hero__actions .btn-pill {
-    flex: 1 1 160px;
+    flex: 1 1 150px;
+  }
+  .hero__badge {
+    order: 4;
+    font-size: 10px;
+    padding: 6px 12px;
+    margin-bottom: 0;
   }
   .sliding-sheet {
     border-radius: 20px 20px 0 0;
