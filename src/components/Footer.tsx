@@ -40,7 +40,7 @@ export const Footer: React.FC = () => {
                 href={SOCIAL_LINKS.x}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-icon-btn"
+                className="social-icon-btn social-icon-btn--x"
                 aria-label={t.social.xHandle}
                 title={t.social.xHandle}
               >
@@ -50,7 +50,7 @@ export const Footer: React.FC = () => {
                 href={SOCIAL_LINKS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-icon-btn"
+                className="social-icon-btn social-icon-btn--facebook"
                 aria-label={t.social.facebook}
                 title={t.social.facebook}
               >
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-icon-btn"
+                className="social-icon-btn social-icon-btn--instagram"
                 aria-label={t.social.instagram}
                 title={t.social.instagram}
               >
@@ -70,7 +70,7 @@ export const Footer: React.FC = () => {
                 href={SOCIAL_LINKS.wikipedia}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-icon-btn"
+                className="social-icon-btn social-icon-btn--wikipedia"
                 aria-label={t.social.wikipedia}
                 title={t.social.wikipedia}
               >

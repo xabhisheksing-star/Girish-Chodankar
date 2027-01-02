@@ -358,6 +358,22 @@
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
+.social-card-link__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-card-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .social-card-link:hover {
   border-color: var(--inc-blue);
   transform: translateY(-2px);

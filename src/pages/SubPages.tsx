@@ -21,6 +21,11 @@ import {
   RevealBlock,
 } from "../components/MotionPrimitives";
 import { AgendaSpotlightSection } from "../components/AgendaSpotlightSection";
+import {
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  XLogoIcon,
+} from "../components/SocialIcons";
 import "./SubPages.css";
 
 const PageHeader: React.FC<{
@@ -544,9 +549,14 @@ export const ContactPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="social-card-link"
               >
-                <div>
-                  <strong>{t.social.xTwitter}</strong>
-                  <span>@girishgoaINC</span>
+                <div className="social-card-link__left">
+                  <span className="social-card-badge social-icon-btn--x">
+                    <XLogoIcon size={16} />
+                  </span>
+                  <div>
+                    <strong>{t.social.xTwitter}</strong>
+                    <span>@girishgoaINC</span>
+                  </div>
                 </div>
                 <ArrowUpRight size={18} />
               </a>
@@ -556,9 +566,14 @@ export const ContactPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="social-card-link"
               >
-                <div>
-                  <strong>{t.social.facebook}</strong>
-                  <span>/GirishChodankarGoa</span>
+                <div className="social-card-link__left">
+                  <span className="social-card-badge social-icon-btn--facebook">
+                    <FacebookLogoIcon size={17} />
+                  </span>
+                  <div>
+                    <strong>{t.social.facebook}</strong>
+                    <span>/GirishChodankarGoa</span>
+                  </div>
                 </div>
                 <ArrowUpRight size={18} />
               </a>
@@ -568,9 +583,14 @@ export const ContactPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="social-card-link"
               >
-                <div>
-                  <strong>{t.social.instagram}</strong>
-                  <span>@girishgoainc</span>
+                <div className="social-card-link__left">
+                  <span className="social-card-badge social-icon-btn--instagram">
+                    <InstagramLogoIcon size={17} />
+                  </span>
+                  <div>
+                    <strong>{t.social.instagram}</strong>
+                    <span>@girishgoainc</span>
+                  </div>
                 </div>
                 <ArrowUpRight size={18} />
               </a>

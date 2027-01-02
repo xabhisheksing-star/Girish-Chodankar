@@ -12,7 +12,7 @@ export const XLogoIcon: React.FC<{ size?: number }> = ({ size = 18 }) => (
   </svg>
 );
 
-export const FacebookLogoIcon: React.FC<{ size?: number }> = ({ size = 18 }) => (
+export const FacebookLogoIcon: React.FC<{ size?: number }> = ({ size = 19 }) => (
   <svg
     width={size}
     height={size}
@@ -24,25 +24,25 @@ export const FacebookLogoIcon: React.FC<{ size?: number }> = ({ size = 18 }) => 
   </svg>
 );
 
-export const InstagramLogoIcon: React.FC<{ size?: number }> = ({ size = 18 }) => (
+export const InstagramLogoIcon: React.FC<{ size?: number }> = ({ size = 19 }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="2.1"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
   >
     <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" />
     <circle cx="12" cy="12" r="4.1" />
-    <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none" />
+    <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none" />
   </svg>
 );
 
-export const WikipediaLogoIcon: React.FC<{ size?: number }> = ({ size = 19 }) => (
+export const WikipediaLogoIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
   <svg
     width={size}
     height={size}
